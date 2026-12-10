@@ -86,9 +86,8 @@ export default function HomePage() {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   const [customerName, setCustomerName] = useState("");
+  const [customerEmail, setCustomerEmail] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
-  const [deliveryMethod, setDeliveryMethod] = useState<"pickup" | "delivery">("pickup");
-  const [address, setAddress] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"FPX" | "VISA" | "APPLE_PAY" | "GOOGLE_PAY">("FPX");
   const [orderSuccess, setOrderSuccess] = useState(false);
 
@@ -394,7 +393,7 @@ export default function HomePage() {
                 Tiada produk dalam kategori ini buat masa ini.
               </p>
               <p style={{ margin: "6px 0 0", fontSize: "12px", color: "#666666" }}>
-                Tambah produk baharu melalui halaman <strong>/admin</strong>.
+                Sila pilih kategori lain atau hubungi <strong>+60194138287</strong> untuk pertanyaan.
               </p>
             </div>
           ) : (
@@ -644,7 +643,7 @@ export default function HomePage() {
                   Draf Tempahan Sedia ({paymentMethod.replace("_", " ")})
                 </p>
                 <p style={{ margin: "8px 0 18px", fontSize: "14px", color: "#555555" }}>
-                  Sambungan Stripe sebenar akan diaktifkan menggunakan akaun rasmi kedai untuk memproses pembayaran secara langsung.
+                  Resit tempahan akan dihantar ke <strong>{customerEmail || "e-mel anda"}</strong>. Tempahan hanya untuk ambil di kedai — hubungi <strong>+60194138287</strong> jika ada sebarang pertanyaan.
                 </p>
                 <button
                   type="button"
@@ -687,6 +686,14 @@ export default function HomePage() {
                       className="cetaksu-input"
                     />
                     <input
+                      type="email"
+                      required
+                      value={customerEmail}
+                      onChange={(e) => setCustomerEmail(e.target.value)}
+                      placeholder="E-mel (untuk hantar resit tempahan)"
+                      className="cetaksu-input"
+                    />
+                    <input
                       type="tel"
                       required
                       value={customerPhone}
@@ -694,34 +701,22 @@ export default function HomePage() {
                       placeholder="No. telefon / WhatsApp"
                       className="cetaksu-input"
                     />
-                    <div style={{ display: "flex", gap: "8px" }}>
-                      <button
-                        type="button"
-                        onClick={() => setDeliveryMethod("pickup")}
-                        className={`cetaksu-cat-btn ${deliveryMethod === "pickup" ? "active" : ""}`}
-                        style={{ flex: 1 }}
-                      >
-                        Ambil di Kedai
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setDeliveryMethod("delivery")}
-                        className={`cetaksu-cat-btn ${deliveryMethod === "delivery" ? "active" : ""}`}
-                        style={{ flex: 1 }}
-                      >
-                        Penghantaran / Pos
-                      </button>
+                    <div
+                      style={{
+                        border: "1px solid #e5e5e5",
+                        borderRadius: "12px",
+                        padding: "10px 12px",
+                        background: "#ffffff",
+                        fontSize: "12px",
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      <p style={{ margin: 0, fontWeight: 800 }}>Ambil di Kedai Sahaja</p>
+                      <p style={{ margin: "2px 0 0", color: "#555555" }}>
+                        Tiada perkhidmatan penghantaran ke rumah. Sila ambil tempahan di kedai; jika ada sebarang pertanyaan, hubungi{" "}
+                        <strong>+60194138287</strong>.
+                      </p>
                     </div>
-                    {deliveryMethod === "delivery" && (
-                      <textarea
-                        required
-                        rows={2}
-                        value={address}
-                        onChange={(e) => setAddress(e.target.value)}
-                        placeholder="Alamat penuh penghantaran"
-                        className="cetaksu-textarea"
-                      />
-                    )}
                   </div>
                 </div>
 
